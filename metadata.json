@@ -1,0 +1,6 @@
+{
+  "name": "Skyline Weather",
+  "description": "A React and Material UI weather application with OpenWeatherMap integration, live Google Search grounded forecasts, dynamic condition visuals, temperature unit conversion, and real-time search validation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
