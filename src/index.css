@@ -38,6 +38,18 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* Keep browser autofill from painting an opaque white box inside glass inputs */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px transparent inset !important;
+  box-shadow: 0 0 0 1000px transparent inset !important;
+  transition: background-color 999999s ease-in-out 0s;
+  -webkit-text-fill-color: currentColor !important;
+  caret-color: currentColor;
+}
+
 /* True see-through glassmorphic reusable surface */
 .glass-surface {
   background: var(--glass-bg);

@@ -243,6 +243,9 @@ export default function SearchBox({
             error={showValidationError}
             disabled={loading}
             slotProps={{
+              htmlInput: {
+                autoComplete: "off",
+              },
               input: {
                 startAdornment: (
                   <InputAdornment position="start">

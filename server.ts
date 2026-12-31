@@ -305,6 +305,34 @@ function pickBestGeoMatch(
   return exactName || pool[0];
 }
 
+const COUNTRY_NAME_TO_CAPITAL: Record<string, { city: string; state?: string; country: string }> = {
+  india: { city: "New Delhi", state: "Delhi", country: "IN" },
+  usa: { city: "Washington", state: "District of Columbia", country: "US" },
+  "united states": { city: "Washington", state: "District of Columbia", country: "US" },
+  "united states of america": { city: "Washington", state: "District of Columbia", country: "US" },
+  uk: { city: "London", state: "England", country: "GB" },
+  "united kingdom": { city: "London", state: "England", country: "GB" },
+  england: { city: "London", state: "England", country: "GB" },
+  japan: { city: "Tokyo", country: "JP" },
+  canada: { city: "Ottawa", state: "Ontario", country: "CA" },
+  australia: { city: "Canberra", state: "Australian Capital Territory", country: "AU" },
+  germany: { city: "Berlin", country: "DE" },
+  france: { city: "Paris", country: "FR" },
+  italy: { city: "Rome", country: "IT" },
+  spain: { city: "Madrid", country: "ES" },
+  brazil: { city: "Brasilia", country: "BR" },
+  china: { city: "Beijing", country: "CN" },
+  russia: { city: "Moscow", country: "RU" },
+  uae: { city: "Dubai", country: "AE" },
+  "united arab emirates": { city: "Abu Dhabi", country: "AE" },
+  singapore: { city: "Singapore", country: "SG" },
+  iceland: { city: "Reykjavik", country: "IS" },
+  nepal: { city: "Kathmandu", country: "NP" },
+  pakistan: { city: "Islamabad", country: "PK" },
+  bangladesh: { city: "Dhaka", country: "BD" },
+  "sri lanka": { city: "Colombo", country: "LK" },
+};
+
 async function resolveLocationToCoords(
   city: string,
   apiKey: string,
@@ -313,9 +341,12 @@ async function resolveLocationToCoords(
   fallbackLat?: number | null,
   fallbackLon?: number | null
 ): Promise<GeoResult | null> {
-  const cleanCity = city.trim();
-  const cleanState = state?.trim() || "";
-  const cleanCountry = countryCode?.trim().toUpperCase() || "";
+  const cleanCityInput = city.trim();
+  const mappedCountry = COUNTRY_NAME_TO_CAPITAL[cleanCityInput.toLowerCase()];
+  const cleanCity = mappedCountry && !state ? mappedCountry.city : cleanCityInput;
+  const cleanState = state?.trim() || (mappedCountry ? mappedCountry.state || "" : "");
+  const cleanCountry =
+    countryCode?.trim().toUpperCase() || (mappedCountry ? mappedCountry.country : "");
 
   const queries: string[] = [];
   if (cleanCountry) {

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import Autocomplete from "@mui/material/Autocomplete";
 import TextField from "@mui/material/TextField";
 import CircularProgress from "@mui/material/CircularProgress";
+import { fetchCities, fetchStates } from "../utils/locationsApi";
 import type {
   CityOption,
   CountryOption,
@@ -66,39 +67,22 @@ export default function LocationSelector({
     setSelectedCity(null);
     setCities([]);
 
-    fetch(
-      `/api/locations/states?country=${encodeURIComponent(
-        selectedCountry.isoCode
-      )}`
-    )
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data: StateOption[]) => {
+    fetchStates(selectedCountry.isoCode)
+      .then((list) => {
         if (cancelled) return;
-        const list = Array.isArray(data) ? data : [];
         setStates(list);
         if (list.length === 0) {
           setCitiesLoading(true);
-          fetch(
-            `/api/locations/cities?country=${encodeURIComponent(
-              selectedCountry.isoCode
-            )}`
-          )
-            .then((r) => (r.ok ? r.json() : []))
-            .then((cityData: CityOption[]) => {
+          fetchCities(selectedCountry.isoCode)
+            .then((cityData) => {
               if (!cancelled) {
-                setCities(Array.isArray(cityData) ? cityData : []);
+                setCities(cityData);
               }
-            })
-            .catch(() => {
-              if (!cancelled) setCities([]);
             })
             .finally(() => {
               if (!cancelled) setCitiesLoading(false);
             });
         }
-      })
-      .catch(() => {
-        if (!cancelled) setStates([]);
       })
       .finally(() => {
         if (!cancelled) setStatesLoading(false);
@@ -118,19 +102,11 @@ export default function LocationSelector({
     setCitiesLoading(true);
     setSelectedCity(null);
 
-    fetch(
-      `/api/locations/cities?country=${encodeURIComponent(
-        selectedCountry.isoCode
-      )}&state=${encodeURIComponent(selectedState.isoCode)}`
-    )
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data: CityOption[]) => {
+    fetchCities(selectedCountry.isoCode, selectedState.isoCode)
+      .then((data) => {
         if (!cancelled) {
-          setCities(Array.isArray(data) ? data : []);
+          setCities(data);
         }
-      })
-      .catch(() => {
-        if (!cancelled) setCities([]);
       })
       .finally(() => {
         if (!cancelled) setCitiesLoading(false);

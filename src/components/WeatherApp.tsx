@@ -35,6 +35,7 @@ import {
   resolveAtmosphereScene,
   type PreviewWeatherOption,
 } from "../utils/weatherAtmosphere";
+import { fetchCountries } from "../utils/locationsApi";
 import {
   getWeatherTier,
   type AppSettings,
@@ -297,19 +298,14 @@ export default function WeatherApp() {
     }
   }, [settings]);
 
-  // Fetch global countries list from backend (country-state-city)
+  // Fetch global countries list (with retry + lazy client fallback)
   useEffect(() => {
     let cancelled = false;
-    fetch("/api/locations/countries")
-      .then((res) => (res.ok ? res.json() : []))
-      .then((data: CountryOption[]) => {
-        if (!cancelled && Array.isArray(data)) {
-          setCountries(data);
-        }
-      })
-      .catch(() => {
-        // fail gracefully
-      });
+    fetchCountries().then((data) => {
+      if (!cancelled && Array.isArray(data) && data.length > 0) {
+        setCountries(data);
+      }
+    });
     return () => {
       cancelled = true;
     };
