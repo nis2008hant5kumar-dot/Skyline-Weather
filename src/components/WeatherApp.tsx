@@ -1094,12 +1094,12 @@ export default function WeatherApp() {
                   </div>
 
                   {/* Quick Live Preview Switcher */}
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap lg:flex-nowrap items-center gap-1.5 shrink-0">
                     <button
                       type="button"
                       aria-pressed={previewWeather === "live"}
                       onClick={() => setPreviewWeather("live")}
-                      className="px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
+                      className="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
                       style={{
                         backgroundColor:
                           previewWeather === "live"
@@ -1128,7 +1128,7 @@ export default function WeatherApp() {
                           type="button"
                           aria-pressed={active}
                           onClick={() => setPreviewWeather(opt.id)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer transition-colors whitespace-nowrap"
                           style={{
                             backgroundColor: active
                               ? glass.accent

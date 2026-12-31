@@ -1063,69 +1063,82 @@ export default function WeatherBackground({
           transition: "opacity 900ms ease",
         }}
       >
-        {/* Warm broad atmospheric bloom */}
+        {/* Shared anchor centered directly on the sun disc */}
         <div
           style={{
             position: "absolute",
-            top: "-22%",
-            right: "-10%",
-            width: "68vmax",
-            height: "68vmax",
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle, rgba(255,252,228,0.82) 0%, rgba(255,238,168,0.36) 24%, rgba(255,230,145,0.12) 48%, rgba(255,230,145,0) 72%)",
+            top: "11%",
+            right: "12%",
+            width: 0,
+            height: 0,
           }}
-        />
-        {/* Rotating ray layer 1 (clockwise) */}
-        <div
-          className={showCssAnim ? "sun-rays-cw" : undefined}
-          style={{
-            position: "absolute",
-            top: "-38vmax",
-            right: "-30vmax",
-            width: "96vmax",
-            height: "96vmax",
-            borderRadius: "50%",
-            background:
-              "repeating-conic-gradient(from 0deg, rgba(255,250,220,0.16) 0deg 8deg, rgba(255,250,220,0) 8deg 26deg)",
-            maskImage:
-              "radial-gradient(circle, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0) 68%)",
-            WebkitMaskImage:
-              "radial-gradient(circle, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.45) 40%, rgba(0,0,0,0) 68%)",
-          }}
-        />
-        {/* Rotating ray layer 2 (counter-clockwise) */}
-        <div
-          className={showCssAnim ? "sun-rays-ccw" : undefined}
-          style={{
-            position: "absolute",
-            top: "-34vmax",
-            right: "-26vmax",
-            width: "88vmax",
-            height: "88vmax",
-            borderRadius: "50%",
-            background:
-              "repeating-conic-gradient(from 15deg, rgba(255,244,196,0.12) 0deg 5deg, rgba(255,244,196,0) 5deg 22deg)",
-            maskImage:
-              "radial-gradient(circle, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0) 64%)",
-            WebkitMaskImage:
-              "radial-gradient(circle, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 38%, rgba(0,0,0,0) 64%)",
-          }}
-        />
-        {/* Bright sun disc */}
-        <div
-          style={{
-            position: "absolute",
-            top: "5.5%",
-            right: "10%",
-            width: "76px",
-            height: "76px",
-            borderRadius: "50%",
-            background:
-              "radial-gradient(circle, rgba(255,255,246,0.98) 0%, rgba(255,243,186,0.82) 55%, rgba(255,226,130,0) 100%)",
-            boxShadow: "0 0 65px 22px rgba(255, 240, 178, 0.45)",
-          }}
-        />
+        >
+          {/* Warm broad atmospheric bloom */}
+          <div
+            style={{
+              position: "absolute",
+              left: "-36vmax",
+              top: "-36vmax",
+              width: "72vmax",
+              height: "72vmax",
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(255,252,228,0.82) 0%, rgba(255,238,168,0.34) 22%, rgba(255,230,145,0.10) 46%, rgba(255,230,145,0) 70%)",
+            }}
+          />
+          {/* Rotating ray layer 1 (clockwise) */}
+          <div
+            className={showCssAnim ? "sun-rays-cw" : undefined}
+            style={{
+              position: "absolute",
+              left: "-52vmax",
+              top: "-52vmax",
+              width: "104vmax",
+              height: "104vmax",
+              borderRadius: "50%",
+              transformOrigin: "center center",
+              background:
+                "repeating-conic-gradient(from 0deg, rgba(255,250,220,0.16) 0deg 8deg, rgba(255,250,220,0) 8deg 26deg)",
+              maskImage:
+                "radial-gradient(circle, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.42) 38%, rgba(0,0,0,0) 68%)",
+              WebkitMaskImage:
+                "radial-gradient(circle, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.42) 38%, rgba(0,0,0,0) 68%)",
+            }}
+          />
+          {/* Rotating ray layer 2 (counter-clockwise) */}
+          <div
+            className={showCssAnim ? "sun-rays-ccw" : undefined}
+            style={{
+              position: "absolute",
+              left: "-46vmax",
+              top: "-46vmax",
+              width: "92vmax",
+              height: "92vmax",
+              borderRadius: "50%",
+              transformOrigin: "center center",
+              background:
+                "repeating-conic-gradient(from 15deg, rgba(255,244,196,0.12) 0deg 5deg, rgba(255,244,196,0) 5deg 22deg)",
+              maskImage:
+                "radial-gradient(circle, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 36%, rgba(0,0,0,0) 64%)",
+              WebkitMaskImage:
+                "radial-gradient(circle, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.34) 36%, rgba(0,0,0,0) 64%)",
+            }}
+          />
+          {/* Bright sun disc */}
+          <div
+            style={{
+              position: "absolute",
+              left: "-38px",
+              top: "-38px",
+              width: "76px",
+              height: "76px",
+              borderRadius: "50%",
+              background:
+                "radial-gradient(circle, rgba(255,255,246,0.98) 0%, rgba(255,243,186,0.84) 55%, rgba(255,226,130,0) 100%)",
+              boxShadow: "0 0 65px 22px rgba(255, 240, 178, 0.45)",
+            }}
+          />
+        </div>
         {/* Subtle animated diagonal lens flare orbs */}
         <div
           className={showCssAnim ? "lens-flare-pulse" : undefined}

@@ -83,9 +83,11 @@ const forecastCache = new Map<string, CacheEntry<ForecastPayload>>();
 const briefCache = new Map<string, CacheEntry<BriefPayload>>();
 
 function getOpenWeatherKey(): string | null {
-  const key = process.env.OPENWEATHER_API_KEY?.trim();
-  if (!key) return null;
+  const raw = process.env.OPENWEATHER_API_KEY?.trim();
+  if (!raw) return null;
+  const key = raw.replace(/^["']|["']$/g, "").trim();
   if (
+    !key ||
     key === "MY_OPENWEATHER_API_KEY" ||
     key.startsWith("[PASTE") ||
     key.length < 10
@@ -164,11 +166,18 @@ function summarizeError(err: unknown): string {
 
 function mapGeminiError(err: unknown): { status: number; message: string; code: string } {
   const text = err instanceof Error ? err.message : String(err);
+  if (/OpenWeatherMap.*(?:401|403|Invalid API key)/i.test(text)) {
+    return {
+      status: 503,
+      code: "OWM_AUTH_ERROR",
+      message: "OpenWeatherMap authentication failed. Please check OPENWEATHER_API_KEY in Settings > Secrets.",
+    };
+  }
   if (/API_KEY_INVALID|PERMISSION_DENIED|401|403/i.test(text)) {
     return {
       status: 503,
       code: "AUTH_ERROR",
-      message: "Weather search authentication failed. Please check your API key in Settings > Secrets.",
+      message: "Weather search authentication failed. Please check GEMINI_API_KEY or OPENWEATHER_API_KEY in Settings > Secrets.",
     };
   }
   if (/RESOURCE_EXHAUSTED|429|quota/i.test(text)) {
