@@ -93,14 +93,18 @@ export async function getWeatherInfo(
   }
 
   if (!response.ok) {
-    const label = [queryObj.city, queryObj.state, queryObj.country]
-      .filter(Boolean)
-      .join(", ");
+    const label =
+      [queryObj.city, queryObj.state, queryObj.country]
+        .filter(Boolean)
+        .join(", ") ||
+      (typeof queryObj.lat === "number" && typeof queryObj.lon === "number"
+        ? "your current location"
+        : "that location");
     const serverMessage =
       typeof data.error === "string"
         ? data.error
         : response.status === 404
-        ? `Location "${label || "query"}" not found. Please check the spelling and try again.`
+        ? `Weather API endpoint returned 404 for ${label}. Make sure the /api serverless functions are deployed and OPENWEATHER_API_KEY is set.`
         : `Weather request failed (HTTP ${response.status}).`;
     throw new Error(serverMessage);
   }
