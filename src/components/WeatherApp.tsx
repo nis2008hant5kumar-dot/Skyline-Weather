@@ -41,6 +41,7 @@ import {
   type AppSettings,
   type CountryOption,
   type ForecastSlot,
+  type SavedLocation,
   type WeatherBrief,
   type WeatherInfo,
   type WeatherQuery,
@@ -53,6 +54,7 @@ const RECENT_STORAGE_KEY = "skyline_recent_cities";
 const DEFAULT_SETTINGS: AppSettings = {
   activeCountryCode: "IN",
   savedCountryCodes: ["IN", "GB", "US", "JP"],
+  savedLocations: [],
   filterByActiveCountry: false,
   autoDetectOnStartup: false,
   unit: "C",
@@ -143,9 +145,21 @@ function loadInitialSettings(): AppSettings {
       parsed.activeCountryCode.length >= 2
         ? parsed.activeCountryCode
         : saved[0] || DEFAULT_SETTINGS.activeCountryCode;
+    const savedLocations: SavedLocation[] = Array.isArray(parsed.savedLocations)
+      ? parsed.savedLocations.filter(
+          (loc): loc is SavedLocation =>
+            Boolean(loc) &&
+            typeof loc === "object" &&
+            typeof loc.id === "string" &&
+            typeof loc.countryCode === "string" &&
+            typeof loc.city === "string" &&
+            loc.city.trim().length > 0
+        )
+      : [];
     return {
       activeCountryCode: active,
       savedCountryCodes: saved.includes(active) ? saved : [active, ...saved],
+      savedLocations,
       filterByActiveCountry: Boolean(parsed.filterByActiveCountry),
       autoDetectOnStartup: Boolean(parsed.autoDetectOnStartup),
       unit: parsed.unit === "F" ? "F" : "C",
@@ -1253,6 +1267,9 @@ export default function WeatherApp() {
           countries={countries}
           settings={settings}
           onUpdateSettings={updateSettings}
+          onSelectLocation={(query) => {
+            void loadWeather(query, false);
+          }}
           onDetectLocation={() => detectCurrentLocation(false)}
           locating={locating}
           previewWeather={previewWeather}

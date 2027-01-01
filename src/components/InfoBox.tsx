@@ -372,57 +372,6 @@ export default function InfoBox({ info, unit, loading, glass }: InfoBoxProps) {
           </div>
         </div>
 
-        {/* Source Attribution Metadata */}
-        <div
-          className="pt-4 flex flex-wrap items-center justify-between gap-2 text-xs"
-          style={{
-            borderTop: `1px solid ${glass.glassDivider}`,
-            color: glass.textSecondary,
-          }}
-        >
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-            <span>
-              Source:{" "}
-              {info.source === "openweathermap"
-                ? "OpenWeatherMap REST API"
-                : "Live Google Search"}
-            </span>
-            {info.coord && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">
-                  {info.coord.lat.toFixed(2)}, {info.coord.lon.toFixed(2)}
-                </span>
-              </>
-            )}
-          </div>
-          {info.sources && info.sources.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              {info.sources.slice(0, 2).map((src) => {
-                let label = src.title || "";
-                if (!label) {
-                  try {
-                    label = new URL(src.url).hostname.replace(/^www\./, "");
-                  } catch {
-                    label = "Source";
-                  }
-                }
-                return (
-                  <a
-                    key={src.url}
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:underline underline-offset-2 whitespace-nowrap font-medium"
-                    style={{ color: glass.accent }}
-                  >
-                    {label.length > 26 ? `${label.slice(0, 24)}…` : label}
-                  </a>
-                );
-              })}
-            </div>
-          )}
-        </div>
       </CardContent>
     </Card>
   );

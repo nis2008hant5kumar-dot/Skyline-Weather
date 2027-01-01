@@ -58,9 +58,21 @@ export interface CityOption {
   longitude?: number;
 }
 
+export interface SavedLocation {
+  id: string;
+  countryCode: string;
+  countryName?: string;
+  stateCode?: string;
+  stateName?: string;
+  city: string;
+  lat?: number;
+  lon?: number;
+}
+
 export interface AppSettings {
   activeCountryCode: string;
   savedCountryCodes: string[];
+  savedLocations: SavedLocation[];
   filterByActiveCountry: boolean;
   autoDetectOnStartup: boolean;
   unit: TemperatureUnit;
